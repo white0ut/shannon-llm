@@ -33,3 +33,23 @@ python shannon.py --model gpt2-medium        # try a bigger model
   there is no encoder or decoder here yet.
 - Famous texts may be in the model's training data, which flatters the score.
   Something you wrote yourself is a better test.
+
+## The version that starts blank
+
+`shannon.py` lets GPT-2 show up already knowing English. `prequential.py` doesn't:
+its model starts with no knowledge, predicts each byte, pays for the surprise,
+and only then learns from it. A decoder can rebuild the same model as it goes,
+so there is no hidden model size to account for.
+
+```
+python prequential.py                        # Python's own docs as sample text
+python prequential.py notes.txt              # your own file
+python prequential.py notes.txt --order 3    # shorter memory
+```
+
+It needs nothing but Python, plus matplotlib if you want the chart
+(`learning_curve.png`).
+
+On the first 300,000 bytes of the docs bundled with Python 3.13 it gets
+1.90 bits per byte, against 2.37 for gzip and 1.74 for xz. Longer memory helps
+up to about 5 bytes, then starts to hurt.
